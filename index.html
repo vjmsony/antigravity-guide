@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity（反重力）谷歌账号改区 &amp; 登录问题教程</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f7f8fa;
+      --bg-card: #f9fafb;
+      --bg-code: #f3f4f6;
+      --text: #1f2328;
+      --text-muted: #59636e;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --tip-bg: #eff6ff;
+      --tip-border: #3b82f6;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      --header-h: 58px;
+      --sidebar-w: 280px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0d1117;
+        --bg-subtle: #161b22;
+        --bg-card: #161b22;
+        --bg-code: #1f242c;
+        --text: #e6edf3;
+        --text-muted: #8b949e;
+        --border: #30363d;
+        --accent: #58a6ff;
+        --accent-soft: rgba(88, 166, 255, 0.14);
+        --tip-bg: rgba(56, 139, 253, 0.12);
+        --tip-border: #388bfd;
+        --warn-bg: rgba(210, 153, 34, 0.14);
+        --warn-border: #d29922;
+        --danger-bg: rgba(248, 81, 73, 0.14);
+        --danger-border: #f85149;
+        --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-subtle: #161b22;
+      --bg-card: #161b22;
+      --bg-code: #1f242c;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent-soft: rgba(88, 166, 255, 0.14);
+      --tip-bg: rgba(56, 139, 253, 0.12);
+      --tip-border: #388bfd;
+      --warn-bg: rgba(210, 153, 34, 0.14);
+      --warn-border: #d29922;
+      --danger-bg: rgba(248, 81, 73, 0.14);
+      --danger-border: #f85149;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 20px);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: var(--header-h);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .site-title {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      max-width: 1240px;
+      margin: 0 auto;
+      align-items: flex-start;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100vh - var(--header-h));
+      overflow-y: auto;
+      border-right: 1px solid var(--border);
+      background: var(--bg);
+      padding: 16px 14px 32px;
+    }
+
+    .search-wrap {
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .nav-group {
+      margin-bottom: 16px;
+    }
+
+    .nav-group.hidden {
+      display: none;
+    }
+
+    .nav-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      margin-bottom: 4px;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-item.hidden {
+      display: none;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.45;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--bg-subtle);
+      text-decoration: none;
+    }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .search-empty {
+      display: none;
+      padding: 12px 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .search-empty.visible {
+      display: block;
+    }
+
+    /* Overlay for mobile drawer */
+    .drawer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 35;
+    }
+
+    .drawer-overlay.open {
+      display: block;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      max-width: 820px;
+      padding: 28px 36px 72px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .doc-section {
+      margin-bottom: 40px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .doc-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-heading {
+      font-size: 21px;
+      line-height: 1.4;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .anchor-link {
+      color: var(--text-muted);
+      font-weight: 400;
+      opacity: 0.45;
+      font-size: 18px;
+    }
+
+    .section-heading:hover .anchor-link {
+      opacity: 1;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .doc-section p {
+      margin-bottom: 12px;
+    }
+
+    .doc-section ul,
+    .doc-section ol {
+      margin: 10px 0 14px 22px;
+    }
+
+    .doc-section li {
+      margin-bottom: 6px;
+    }
+
+    .steps-list {
+      list-style: none;
+      margin-left: 0 !important;
+      counter-reset: step-counter;
+    }
+
+    .steps-list li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 34px;
+      margin-bottom: 12px;
+    }
+
+    .steps-list li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.88em;
+      background: var(--bg-code);
+      padding: 2px 6px;
+      border-radius: 4px;
+      word-break: break-word;
+    }
+
+    /* Code blocks */
+    .code-block {
+      position: relative;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 12px 0 16px;
+      overflow: hidden;
+    }
+
+    .code-block pre {
+      padding: 14px 72px 14px 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .callout.tip {
+      background: var(--tip-bg);
+      border-left-color: var(--tip-border);
+    }
+
+    .callout.warn {
+      background: var(--warn-bg);
+      border-left-color: var(--warn-border);
+    }
+
+    .callout.danger {
+      background: var(--danger-bg);
+      border-left-color: var(--danger-border);
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .faq-q {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .faq-a {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 0 !important;
+    }
+
+    .site-footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Back to top button */
+    .back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      z-index: 25;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Mobile & Tablet <= 860px */
+    @media (max-width: 860px) {
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 40;
+        height: 100vh;
+        width: min(82vw, 300px);
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+        box-shadow: var(--shadow);
+        padding-top: 20px;
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        padding: 20px 16px 64px;
+      }
+
+      .hero h1 {
+        font-size: 22px;
+      }
+
+      .section-heading {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button type="button" class="menu-btn" aria-label="打开导航菜单" aria-expanded="false">☰</button>
+      <div class="site-title">Antigravity（反重力）改区 &amp; 登录排障教程</div>
+    </div>
+    <button type="button" class="theme-btn" aria-label="切换深浅色主题">切换主题</button>
+  </header>
+
+  <div class="drawer-overlay"></div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="问题导航栏">
+      <div class="search-wrap">
+        <input type="search" class="search-input" placeholder="搜索问题或关键词..." aria-label="搜索问题或关键词" />
+      </div>
+      <div class="search-empty">没有找到匹配的条目</div>
+
+      <nav class="nav-root">
+        <div class="nav-group">
+          <div class="nav-group-title">开始</div>
+          <ul class="nav-list">
+            <li class="nav-item"><a class="nav-link" href="#intro">这是什么 / 为什么要改区</a></li>
+            <li class="nav-item"><a class="nav-link" href="#check-region">如何查看账号当前地区</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">改区方法</div>
+          <ul class="nav-list">
+            <li class="nav-item"><a class="nav-link" href="#change-form">方法一：提交国家/地区更改申请</a></li>
+            <li class="nav-item"><a class="nav-link" href="#payments">方法二：Google Payments 付款资料地区</a></li>
+            <li class="nav-item"><a class="nav-link" href="#tips-success">提高成功率的建议</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">网络与代理</div>
+          <ul class="nav-list">
+            <li class="nav-item"><a class="nav-link" href="#tun-mode">开启 TUN 模式（推荐）</a></li>
+            <li class="nav-item"><a class="nav-link" href="#env-proxy">设置 HTTP_PROXY 环境变量</a></li>
+            <li class="nav-item"><a class="nav-link" href="#ipv6">IPv6 导致连接失败</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">常见报错</div>
+          <ul class="nav-list">
+            <li class="nav-item"><a class="nav-link" href="#err-oauth-timeout">There was an unexpected issue setting up your account</a></li>
+            <li class="nav-item"><a class="nav-link" href="#err-exchange-code">Sign-in failed while exchanging authorization code</a></li>
+            <li class="nav-item"><a class="nav-link" href="#err-region">not available in your region / 账号不可用</a></li>
+            <li class="nav-item"><a class="nav-link" href="#err-loop">登录后反复跳回登录页</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">其他</div>
+          <ul class="nav-list">
+            <li class="nav-item"><a class="nav-link" href="#faq">常见问题 FAQ</a></li>
+            <li class="nav-item"><a class="nav-link" href="#disclaimer">免责声明</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div class="hero">
+        <h1>Antigravity（反重力）谷歌账号改区 &amp; 登录问题教程</h1>
+        <p>面向桌面端用户整理的 Google 账号地区变更与代理排障指南，涵盖账号归属地查询、官方改区表单、TUN 模式与常见 OAuth 登录报错处理。</p>
+      </div>
+
+      <section class="doc-section" id="intro">
+        <h2 class="section-heading">这是什么 / 为什么要改区 <a class="anchor-link" href="#intro" aria-hidden="true">#</a></h2>
+        <p><strong>Antigravity</strong>（中文常称“反重力”）是 Google 推出的 AI 开发平台。部分地区（例如中国大陆、香港等）不在服务的当前支持范围内，当使用关联在这些地区的 Google 账号登录时，可能会出现 <code>not available in your region</code> 提示或无法完成账号初始化。</p>
+        <p>需要注意：Google 对服务资格的判定，往往不只看你当前连接代理的 IP 地址，而是取决于你账号在 Google 系统中的<strong>“国家/地区关联”（Country Association）</strong>。即使挂了美国或日本节点，如果账号本身关联在不支持的地区，依然可能被拦截。</p>
+        <div class="callout tip">
+          <div class="callout-title">先排查哪一步？</div>
+          如果你已经能进入浏览器授权但客户端报错超时，通常是代理没接管客户端进程（见 <a href="#tun-mode">开启 TUN 模式</a>）；如果明确提示地区不支持或账号不可用，需要先检查并修改账号地区（见 <a href="#check-region">查看当前地区</a>）。
+        </div>
+      </section>
+
+      <section class="doc-section" id="check-region">
+        <h2 class="section-heading">如何查看账号当前地区 <a class="anchor-link" href="#check-region" aria-hidden="true">#</a></h2>
+        <p>登录你的 Google 账号后，打开官方服务条款页面即可确认当前绑定的国家或地区：</p>
+        <ol class="steps-list">
+          <li>在浏览器中登录需要检查的 Google 账号。</li>
+          <li>访问 <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">https://policies.google.com/terms</a>。</li>
+          <li>在页面正文顶部查看 <strong>“国家/地区版本”</strong>（Country version）一行，这里显示的国家/地区即是你账号当前的关联地区。</li>
+        </ol>
+        <p>如果这里显示的是不支持的地区（如中国或香港），就需要按下面的方法提交改区申请。</p>
+      </section>
+
+      <section class="doc-section" id="change-form">
+        <h2 class="section-heading">方法一：提交国家/地区更改申请 <a class="anchor-link" href="#change-form" aria-hidden="true">#</a></h2>
+        <p>这是修改 Google 账号“国家/地区关联”最直接的官方渠道，适用于需要变更隐私条款所属地区以使用 Antigravity 等服务的情况。</p>
+        <ol class="steps-list">
+          <li>将代理切换到一个稳定、干净的目标地区节点（推荐<strong>美国、日本或新加坡</strong>），并在整个申请及等待期间尽量保持使用同一地区节点。</li>
+          <li>在浏览器中打开 Google 官方表单：<a href="https://policies.google.com/country-association-form" target="_blank" rel="noopener noreferrer">https://policies.google.com/country-association-form</a>。</li>
+          <li>确认页面右上角登录的是你要修改的账号。</li>
+          <li>在表单中选择目标国家/地区，并按实际情况选择一个更改原因（例如搬迁/长期使用地变更等）。</li>
+          <li>提交申请并等待审核结果。通常会在<strong>数小时到几天内</strong>通过邮件通知结果，之后再重新访问 <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">policies.google.com/terms</a> 确认是否已更新。</li>
+        </ol>
+        <div class="callout warn">
+          <div class="callout-title">注意</div>
+          审核时长因账号历史和风控状态而异，部分账号可能需要等待 1~3 天；收到确认邮件后再重新登录 Antigravity。
+        </div>
+      </section>
+
+      <section class="doc-section" id="payments">
+        <h2 class="section-heading">方法二：Google Payments 付款资料地区 <a class="anchor-link" href="#payments" aria-hidden="true">#</a></h2>
+        <p>Google 账号除了条款里的“国家/地区关联”外，还有一套独立的 <strong>Google Payments 付款资料地区</strong>，管理地址为 <a href="https://pay.google.com" target="_blank" rel="noopener noreferrer">https://pay.google.com</a>。</p>
+        <ul>
+          <li><strong>两者是分开的：</strong>改了付款资料地区，不一定立刻同步修改隐私条款地区；反之亦然。</li>
+          <li><strong>如何调整：</strong>在 Google Payments 设置中，通常不能直接把现有付款资料改到另一个国家，而是需要<strong>新建一个目标地区的付款资料</strong>（或先关闭旧资料再新建，具体取决于当前是否有未结订阅）。</li>
+        </ul>
+        <div class="callout danger">
+          <div class="callout-title">谨慎操作（不可逆 &amp; 冷却期限制）</div>
+          Google Play / Payments 的地区变更通常存在<strong>冷却期限制</strong>（例如一年内可能仅允许变更一次），且关闭旧付款资料可能影响现有订阅、余额或已购项目，操作前请务必确认影响。
+        </div>
+      </section>
+
+      <section class="doc-section" id="tips-success">
+        <h2 class="section-heading">提高成功率的建议 <a class="anchor-link" href="#tips-success" aria-hidden="true">#</a></h2>
+        <ul>
+          <li><strong>节点稳定一致：</strong>提交改区申请前和审核期间，保持使用同一目标地区（如美国、日本或新加坡）的稳定节点，避免频繁跳区或切换机场共享高风险 IP。</li>
+          <li><strong>使用无痕窗口或清理 Cookie：</strong>若页面提示异常或地区显示混乱，可以清掉 <code>google.com</code> 相关 Cookie 后，在浏览器无痕/隐私模式下重新登录提交。</li>
+          <li><strong>不要频繁切换或重复提交：</strong>短时间内多次提交改区请求或频繁来回换区，容易触发 Google 安全风控，导致申请被拒或延迟。</li>
+        </ul>
+      </section>
+
+      <section class="doc-section" id="tun-mode">
+        <h2 class="section-heading">开启 TUN 模式（推荐） <a class="anchor-link" href="#tun-mode" aria-hidden="true">#</a></h2>
+        <p>很多人浏览器能正常打开 Google，但在登录 Antigravity 客户端时却超时失败，原因在于：<strong>普通的“系统代理”通常只接管浏览器流量，而 Antigravity 的桌面端后台进程会绕过系统代理直接发起连接。</strong></p>
+        <p>开启代理软件的 <strong>TUN 模式（虚拟网卡模式）</strong> 可以接管整机进程流量，是最稳妥的解决办法。</p>
+        <ol class="steps-list">
+          <li><strong>以管理员身份运行</strong>你的代理客户端（如 Clash Verge、v2rayN 等），安装服务模式或内核权限需要管理员权限。</li>
+          <li>在代理软件主界面或设置中找到 <strong>TUN 模式</strong>（或“虚拟网卡 / Tun Mode”）开关并开启。</li>
+          <li>确认当前节点可以正常访问 Google。</li>
+          <li><strong>彻底退出 Antigravity</strong>（注意右键系统托盘图标选择 Quit/退出，仅点窗口右上角关闭可能还在后台运行），然后再重新打开并登录。</li>
+        </ol>
+      </section>
+
+      <section class="doc-section" id="env-proxy">
+        <h2 class="section-heading">设置 HTTP_PROXY 环境变量 <a class="anchor-link" href="#env-proxy" aria-hidden="true">#</a></h2>
+        <p>如果你不方便开启 TUN 模式，可以通过设置 Windows 环境变量，显式告诉后台进程代理地址与端口。在 <strong>PowerShell</strong> 中运行以下命令（请把 <code>7890</code> 替换成你代理软件实际的混合/HTTP 端口）：</p>
+        <div class="code-block">
+          <button type="button" class="copy-btn">复制</button>
+          <pre><code>setx HTTP_PROXY "http://127.0.0.1:7890"
+setx HTTPS_PROXY "http://127.0.0.1:7890"</code></pre>
+        </div>
+        <div class="callout tip">
+          <div class="callout-title">生效方式</div>
+          <code>setx</code> 写入用户环境变量后，不会对已经打开的程序生效。请<strong>彻底退出 Antigravity</strong>（包括托盘后台进程），再重新启动客户端。如果以后关闭了代理软件，记得删掉这两个环境变量，否则可能导致其他命令行工具连不上网。
+        </div>
+      </section>
+
+      <section class="doc-section" id="ipv6">
+        <h2 class="section-heading">IPv6 导致连接失败 <a class="anchor-link" href="#ipv6" aria-hidden="true">#</a></h2>
+        <p>如果报错信息里出现了类似 <code>[2404:6800:4008:c03::5f]:443</code> 的方括号地址，说明系统正在尝试通过 <strong>IPv6</strong> 直连 Google 服务器，而许多代理默认不接管或未正确转发 IPv6 流量。</p>
+        <p>可以通过以下两种方式之一解决：</p>
+        <ul>
+          <li><strong>方式 A：在 Windows 网卡中关闭 IPv6（最简单）</strong>
+            <ol>
+              <li>打开 <strong>控制面板 → 网络和共享中心 → 更改适配器设置</strong>。</li>
+              <li>右键当前正在使用的网络（Wi-Fi 或以太网）→ 选择 <strong>属性</strong>。</li>
+              <li>取消勾选 <strong>Internet 协议版本 6 (TCP/IPv6)</strong>，点击确定保存。</li>
+            </ol>
+          </li>
+          <li><strong>方式 B：在代理工具中开启 IPv6 接管</strong>，确保 TUN 模式下的 IPv6 路由也能正确走代理节点。</li>
+        </ul>
+      </section>
+
+      <section class="doc-section" id="err-oauth-timeout">
+        <h2 class="section-heading">There was an unexpected issue setting up your account <a class="anchor-link" href="#err-oauth-timeout" aria-hidden="true">#</a></h2>
+        <p>完整报错通常包含如下字样：</p>
+        <div class="code-block">
+          <button type="button" class="copy-btn">复制</button>
+          <pre><code>Post "https://oauth2.googleapis.com/token": dial tcp [2404:6800:...]:443: connectex: A connection attempt failed...</code></pre>
+        </div>
+        <p><strong>原因分析：</strong>浏览器里的 Google 网页授权成功了，但跳回客户端后，Antigravity 后台进程自己去请求 <code>oauth2.googleapis.com</code> 换取 Token 时没有走代理（或走到了直连 IPv6），导致连接超时。</p>
+        <p><strong>解决方法：</strong>按顺序参考 <a href="#tun-mode">开启 TUN 模式</a>、<a href="#ipv6">关闭 IPv6</a> 或 <a href="#env-proxy">设置代理环境变量</a>，修改后彻底重启客户端即可。</p>
+      </section>
+
+      <section class="doc-section" id="err-exchange-code">
+        <h2 class="section-heading">Sign-in failed while exchanging authorization code <a class="anchor-link" href="#err-exchange-code" aria-hidden="true">#</a></h2>
+        <p>完整提示一般为：<code>Sign-in failed while exchanging authorization code. Return to Antigravity for details and try again.</code></p>
+        <p><strong>原因分析：</strong>这个提示出现在浏览器侧，本质上和上一条是<strong>同一个问题</strong>——浏览器完成了登录并把授权码（authorization code）回传给了客户端，但客户端在后台拿授权码换取登录令牌（token）时网络请求超时失败。</p>
+        <p><strong>解决方法：</strong>回到 Antigravity 客户端查看具体错误详情，然后同样通过 <a href="#tun-mode">开启 TUN 模式</a>、关闭 IPv6 或配置环境变量让客户端走代理，并彻底重启后重新登录。</p>
+      </section>
+
+      <section class="doc-section" id="err-region">
+        <h2 class="section-heading">not available in your region / 账号不可用 <a class="anchor-link" href="#err-region" aria-hidden="true">#</a></h2>
+        <p><strong>原因分析：</strong>你的代理网络本身能通，但当前登录的 Google 账号<strong>“国家/地区关联”仍处于不支持的区域</strong>（或者改区申请刚提交，尚未审批通过）。</p>
+        <p><strong>解决方法：</strong></p>
+        <ol class="steps-list">
+          <li>前往 <a href="#check-region">查看账号当前地区</a>，确认是否为支持地区（如美国、日本、新加坡等）。</li>
+          <li>如仍显示不支持地区，按 <a href="#change-form">方法一：提交国家/地区更改申请</a> 提交表单，等待收到官方确认邮件后再试。</li>
+          <li>也可以尝试切换一个在支持地区注册且状态正常的备用 Google 账号登录测试。</li>
+        </ol>
+      </section>
+
+      <section class="doc-section" id="err-loop">
+        <h2 class="section-heading">登录后反复跳回登录页 <a class="anchor-link" href="#err-loop" aria-hidden="true">#</a></h2>
+        <p>点击登录后打开浏览器授权完成，但回到应用界面又退回登录页，或一直转圈没有反应，可以依次尝试：</p>
+        <ul>
+          <li><strong>清理浏览器 Cookie / 使用无痕模式授权：</strong>旧的 Google 登录会话或扩展插件可能拦截本地回调请求。</li>
+          <li><strong>更换系统默认浏览器：</strong>部分第三方浏览器或广告拦截扩展会阻止跳转回本地回调端口，可临时切换为 Chrome 或 Edge 作为默认浏览器测试。</li>
+          <li><strong>彻底退出并重启客户端：</strong>从系统托盘完全关闭 Antigravity 进程后再重新发起登录，并确保 TUN 模式已开启。</li>
+        </ul>
+      </section>
+
+      <section class="doc-section" id="faq">
+        <h2 class="section-heading">常见问题 FAQ <a class="anchor-link" href="#faq" aria-hidden="true">#</a></h2>
+
+        <div class="faq-item">
+          <p class="faq-q">Q1：改区会影响我原有的 Gmail、Google Drive 或照片数据吗？</p>
+          <p class="faq-a">通常不会。通过国家/地区关联表单变更条款地区，一般不会删除已有邮件、云盘文件或账号数据；不过涉及付费订阅、Google Play 或特定区域服务时，可能因地区政策差异而受到影响。</p>
+        </div>
+
+        <div class="faq-item">
+          <p class="faq-q">Q2：改区会影响 YouTube Premium、Google One 或 Google Play 已购内容吗？</p>
+          <p class="faq-a">可能产生影响。条款关联地区和 Google Payments 付款资料地区各自独立，但如果你同时更改了付款资料或触发地区校验，部分按区域定价的家庭组、会员订阅或 Play 余额可能无法跨区使用，操作前建议先确认当前订阅状态。</p>
+        </div>
+
+        <div class="faq-item">
+          <p class="faq-q">Q3：提交国家/地区更改申请后，一般要多久才会通过？</p>
+          <p class="faq-a">通常在数小时到几天内会有邮件答复，部分情况可能更快或略长。在等待期间不建议重复提交申请或频繁切换不同国家的代理 IP。</p>
+        </div>
+
+        <div class="faq-item">
+          <p class="faq-q">Q4：改区成功之后，以后还能改回来吗？</p>
+          <p class="faq-a">理论上可以再次提交国家/地区更改申请，但频繁变更账号地区可能触发风控导致被拒；如果是 Google Payments 付款资料地区，通常还会有较长的冷却期限制，因此建议一次性选好常用支持地区（如美国、日本或新加坡）。</p>
+        </div>
+
+        <div class="faq-item">
+          <p class="faq-q">Q5：改区成功后，之后使用 Antigravity 还需要一直开着代理吗？</p>
+          <p class="faq-a">是的。账号改区解决的是“账号归属地资格”问题，在本地网络环境下连接 Google 服务端依然需要保证 Antigravity 客户端本身能够正常走代理访问网络。</p>
+        </div>
+      </section>
+
+      <section class="doc-section" id="disclaimer">
+        <h2 class="section-heading">免责声明 <a class="anchor-link" href="#disclaimer" aria-hidden="true">#</a></h2>
+        <p>本页面为非官方整理的使用排障与改区参考文档，仅用于技术交流与故障排查。Google 各产品与服务的地区政策、审核规则及客户端登录机制可能随时调整，请以 Google 官方说明与最新服务条款为准，操作账号或付款资料前请自行评估相关风险并遵守当地法律法规及平台服务条款。</p>
+      </section>
+
+      <footer class="site-footer">
+        <p>最后更新：2026-12 · 仅供学习与排障参考（非官方站点）</p>
+      </footer>
+    </main>
+  </div>
+
+  <button type="button" class="back-to-top" aria-label="返回顶部">↑ 返回顶部</button>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.querySelector(".theme-btn");
+      const menuBtn = document.querySelector(".menu-btn");
+      const sidebar = document.querySelector(".sidebar");
+      const overlay = document.querySelector(".drawer-overlay");
+      const searchInput = document.querySelector(".search-input");
+      const searchEmpty = document.querySelector(".search-empty");
+      const navGroups = Array.from(document.querySelectorAll(".nav-group"));
+      const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+      const sections = Array.from(document.querySelectorAll(".doc-section"));
+      const backToTop = document.querySelector(".back-to-top");
+
+      // Theme management
+      function getEffectiveTheme() {
+        const saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") return saved;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+
+      function applyTheme(theme) {
+        if (theme) {
+          root.setAttribute("data-theme", theme);
+        }
+        const active = getEffectiveTheme();
+        themeBtn.textContent = active === "dark" ? "☀️ 浅色" : "🌙 深色";
+      }
+
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        applyTheme(savedTheme);
+      } else {
+        applyTheme(null);
+      }
+
+      themeBtn.addEventListener("click", function () {
+        const next = getEffectiveTheme() === "dark" ? "light" : "dark";
+        localStorage.setItem("theme", next);
+        applyTheme(next);
+      });
+
+      // Mobile drawer
+      function openDrawer() {
+        sidebar.classList.add("open");
+        overlay.classList.add("open");
+        menuBtn.setAttribute("aria-expanded", "true");
+      }
+
+      function closeDrawer() {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+
+      menuBtn.addEventListener("click", function () {
+        if (sidebar.classList.contains("open")) {
+          closeDrawer();
+        } else {
+          openDrawer();
+        }
+      });
+
+      overlay.addEventListener("click", closeDrawer);
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && sidebar.classList.contains("open")) {
+          closeDrawer();
+        }
+      });
+
+      navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          if (window.innerWidth <= 860) {
+            closeDrawer();
+          }
+        });
+      });
+
+      // Sidebar search filter
+      searchInput.addEventListener("input", function () {
+        const q = searchInput.value.trim().toLowerCase();
+        let totalVisible = 0;
+
+        navGroups.forEach(function (group) {
+          const items = Array.from(group.querySelectorAll(".nav-item"));
+          let groupVisible = 0;
+          items.forEach(function (item) {
+            const text = item.textContent.trim().toLowerCase();
+            const match = !q || text.includes(q);
+            item.classList.toggle("hidden", !match);
+            if (match) {
+              groupVisible++;
+              totalVisible++;
+            }
+          });
+          group.classList.toggle("hidden", groupVisible === 0);
+        });
+
+        searchEmpty.classList.toggle("visible", totalVisible === 0);
+      });
+
+      // Active nav highlight via IntersectionObserver
+      function setActiveLink(id) {
+        navLinks.forEach(function (link) {
+          const isActive = link.getAttribute("href") === "#" + id;
+          link.classList.toggle("active", isActive);
+        });
+      }
+
+      if (sections.length > 0) {
+        setActiveLink(sections[0].id);
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                setActiveLink(entry.target.id);
+              }
+            });
+          },
+          {
+            rootMargin: "-20% 0px -65% 0px",
+            threshold: 0
+          }
+        );
+
+        sections.forEach(function (sec) {
+          observer.observe(sec);
+        });
+      }
+
+      // Copy buttons for code blocks
+      document.querySelectorAll(".code-block").forEach(function (block) {
+        const btn = block.querySelector(".copy-btn");
+        const pre = block.querySelector("pre");
+        if (!btn || !pre) return;
+
+        btn.addEventListener("click", function () {
+          const codeText = pre.innerText;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(codeText).then(function () {
+              btn.textContent = "已复制";
+              setTimeout(function () {
+                btn.textContent = "复制";
+              }, 1500);
+            });
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = codeText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            btn.textContent = "已复制";
+            setTimeout(function () {
+              btn.textContent = "复制";
+            }, 1500);
+          }
+        });
+      });
+
+      // Back to top button
+      window.addEventListener("scroll", function () {
+        backToTop.classList.toggle("visible", window.scrollY > 360);
+      });
+
+      backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })();
+  </script>
+</body>
+</html>
